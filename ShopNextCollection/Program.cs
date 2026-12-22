@@ -96,6 +96,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Serve uploaded images from wwwroot
+app.UseStaticFiles();
+
 app.UseRouting();
 
 app.UseAuthentication();
