@@ -1,0 +1,147 @@
+﻿@model ShopNextCollection.Models.Cart
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+
+    var total = Model?.CartItems.Sum(i =>
+        i.Quantity * (i.Product?.Price ?? 0)) ?? 0;
+}
+
+<div class="container py-5">
+
+    <div class="section-heading">
+        <h1>My Shopping Cart</h1>
+        <p>Review your selected products.</p>
+    </div>
+
+    @if (TempData["CartMessage"] != null)
+    {
+        <div class="alert alert-warning">
+            @TempData["CartMessage"]
+        </div>
+    }
+
+    @if (Model == null || !Model.CartItems.Any())
+    {
+        <div class="empty-cart">
+            <h3>Your cart is empty!</h3>
+
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="shop-btn">
+                Start Shopping
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table cart-table">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <tr>
+                            <td>
+                                @item.Product?.ProductName
+                            </td>
+
+                            <td>
+                                Rs. @((item.Product?.Price ?? 0).ToString("N2"))
+                            </td>
+
+                            <td>
+                                @if (item.Product != null &&
+                                     item.Product.StockQuantity > 0)
+                                {
+                                    <form asp-action="Update" method="post">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.CartItemId" />
+
+                                        <input type="number"
+                                               name="quantity"
+                                               value="@item.Quantity"
+                                               min="1"
+                                               max="@item.Product.StockQuantity"
+                                               class="form-control"
+                                               style="width:85px; display:inline-block;" />
+
+                                        <button type="submit"
+                                                class="shop-btn">
+                                            Update
+                                        </button>
+
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">
+                                        Out of Stock
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                Rs. @((item.Product?.Price ?? 0)
+                                                                    * item.Quantity).ToString("N2")
+                            </td>
+
+                            <td>
+                                <form asp-action="Remove" method="post">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@item.CartItemId" />
+
+                                    <button type="submit"
+                                            class="remove-btn">
+                                        Remove
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="cart-total">
+
+            <h3>
+                Total: Rs. @total.ToString("N2")
+            </h3>
+
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="shop-btn">
+                Continue Shopping
+            </a>
+
+            <a asp-controller="Checkout"
+               asp-action="Index"
+               class="shop-btn">
+                Proceed to Checkout
+            </a>
+
+        </div>
+    }
+
+</div>

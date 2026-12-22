@@ -1,0 +1,244 @@
+﻿@model ShopNextCollection.ViewModels.SalesReportViewModel
+
+@{
+    ViewData["Title"] = "Sales Reports";
+}
+
+<div class="container py-5">
+
+    <div class="section-heading">
+        <span>ADMINISTRATION</span>
+        <h1>Sales & Business Reports</h1>
+        <p>Monitor revenue, product sales and order performance.</p>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-3">
+            <div class="admin-card h-100">
+                <h6 class="text-muted">Total Revenue</h6>
+                <h3 class="text-success">
+                    Rs. @Model.TotalRevenue.ToString("N0")
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="admin-card h-100">
+                <h6 class="text-muted">Total Orders</h6>
+                <h3>@Model.TotalOrders</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="admin-card h-100">
+                <h6 class="text-muted">Delivered Orders</h6>
+                <h3 class="text-primary">@Model.DeliveredOrders</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="admin-card h-100">
+                <h6 class="text-muted">Cancelled Orders</h6>
+                <h3 class="text-danger">@Model.CancelledOrders</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PRODUCT WISE SALES -->
+    <div class="admin-card mb-5">
+
+        <h4 class="mb-3">Product-wise Sales Report</h4>
+
+        <p class="text-muted">
+            Sales quantities and revenue from delivered orders.
+        </p>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Quantity Sold</th>
+                        <th>Total Sales</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.ProductSales.Any())
+                    {
+                        @foreach (var item in Model.ProductSales)
+                        {
+                            <tr>
+                                <td>@item.ProductName</td>
+                                <td>@item.QuantitySold</td>
+                                <td>
+                                    Rs. @item.TotalSales.ToString("N0")
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-4">
+                                No delivered product sales available.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <!-- ORDER STATUS REPORT -->
+    <div class="admin-card mb-5">
+
+        <h4 class="mb-3">Order Status Report</h4>
+
+        <p class="text-muted">
+            Overview of orders according to their current status.
+        </p>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Order Status</th>
+                        <th>Number of Orders</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.OrderStatusSummary.Any())
+                    {
+                        @foreach (var item in Model.OrderStatusSummary)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        @item.Status
+                                    </span>
+                                </td>
+                                <td>@item.OrderCount</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="2" class="text-center py-4">
+                                No orders available.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <!-- MONTHLY SALES -->
+    <div class="admin-card mb-5">
+
+        <h4 class="mb-3">Monthly Sales Report (@DateTime.UtcNow.Year)</h4>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Delivered Orders</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.MonthlySales.Any())
+                    {
+                        @foreach (var item in Model.MonthlySales)
+                        {
+                            <tr>
+                                <td>@item.Month</td>
+                                <td>@item.OrderCount</td>
+                                <td>
+                                    Rs. @item.Revenue.ToString("N0")
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-4">
+                                No monthly sales available.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <!-- RECENT ORDERS -->
+    <div class="admin-card mb-4">
+
+        <h4 class="mb-3">Recent Orders</h4>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Order Number</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.RecentOrders.Any())
+                    {
+                        @foreach (var order in Model.RecentOrders)
+                        {
+                            <tr>
+                                <td>@order.OrderNumber</td>
+                                <td>@order.User?.FullName</td>
+                                <td>@order.OrderDate.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    Rs. @order.TotalAmount.ToString("N0")
+                                </td>
+                                <td>@order.OrderStatus</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                No recent orders available.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <div class="text-end">
+        <button onclick="window.print()" class="btn btn-dark">
+            Print Reports
+        </button>
+    </div>
+
+</div>

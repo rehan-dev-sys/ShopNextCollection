@@ -1,0 +1,83 @@
+﻿@model IEnumerable<ShopNextCollection.Models.Order>
+
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<div class="container py-5">
+
+    <div class="section-heading">
+        <h1>Manage Customer Orders</h1>
+        <p>View and manage all customer purchases.</p>
+    </div>
+
+    @if (TempData["OrderMessage"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["OrderMessage"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <p class="text-center">No orders found.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Order Number</th>
+                        <th>Customer</th>
+                        <th>Order Date</th>
+                        <th>Total</th>
+                        <th>Payment Status</th>
+                        <th>Order Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>@order.OrderNumber</td>
+
+                            <td>
+                                @order.User?.FullName
+                            </td>
+
+                            <td>
+                                @order.OrderDate.ToLocalTime().ToString("dd MMM yyyy")
+                            </td>
+
+                            <td>
+                                Rs. @order.TotalAmount.ToString("N2")
+                            </td>
+
+                            <td>@order.PaymentStatus</td>
+
+                            <td>@order.OrderStatus</td>
+
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@order.OrderId"
+                                   class="shop-btn">
+                                    Manage
+                                </a>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

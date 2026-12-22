@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Product>
+
+<div class="container py-5">
+    <h2>Admin - Manage Products</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <a asp-action="Create" class="btn btn-success mb-3">
+        Add New Product
+    </a>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var product in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@(string.IsNullOrEmpty(product.ImageUrl)
+                                 ? "/images/placeholder.png"
+                                 : product.ImageUrl)"
+                                 width="60" height="60"
+                                 style="object-fit:cover" />
+                        </td>
+
+                        <td>@product.ProductName</td>
+                        <td>@product.Category?.CategoryName</td>
+                        <td>Rs. @product.Price</td>
+                        <td>@product.StockQuantity</td>
+                        <td>@(product.IsActive ? "Active" : "Inactive")</td>
+
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@product.ProductId"
+                               class="btn btn-primary btn-sm">Edit</a>
+
+                            <form asp-action="Delete"
+                                  asp-route-id="@product.ProductId"
+                                  method="post" class="d-inline"
+                                  onsubmit="return confirm('Delete this product?');">
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

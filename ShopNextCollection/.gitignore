@@ -1,0 +1,21 @@
+﻿
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build files
+bin/
+obj/
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log

@@ -1,0 +1,242 @@
+﻿@model IEnumerable<ShopNextCollection.Models.Product>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-container">
+        <div class="hero-text">
+
+            <span class="hero-label">NEW SEASON COLLECTION</span>
+
+            <h1>
+                Discover Your
+                <br />
+                <span>Unique Style.</span>
+            </h1>
+
+            <p>
+                Explore the latest fashion trends and find the perfect
+                collection that matches your personality.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a asp-controller="Products"
+                   asp-action="Index"
+                   class="shop-btn">
+                    Shop Now →
+                </a>
+
+                <a asp-controller="Categories"
+                   asp-action="Index"
+                   class="outline-btn">
+                    Explore Categories
+                </a>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+    <div class="container">
+        <div class="features-grid">
+
+            <div class="feature-item">
+                <span>🚚</span>
+                <div>
+                    <h4>Fast Delivery</h4>
+                    <p>Convenient delivery service</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <span>✨</span>
+                <div>
+                    <h4>Quality Products</h4>
+                    <p>Fashion for every style</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <span>🔒</span>
+                <div>
+                    <h4>Secure Shopping</h4>
+                    <p>Safe account management</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <span>💬</span>
+                <div>
+                    <h4>Customer Support</h4>
+                    <p>We're here to help</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="home-categories">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>EXPLORE OUR STORE</span>
+            <h2>Shop By Category</h2>
+            <p>Find something special for your wardrobe.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <a asp-controller="Categories"
+               asp-action="Index"
+               class="category-card">
+                <span>👔</span>
+                <h3>Men's Fashion</h3>
+                <p>Explore men's collection</p>
+            </a>
+
+            <a asp-controller="Categories"
+               asp-action="Index"
+               class="category-card">
+                <span>👗</span>
+                <h3>Women's Fashion</h3>
+                <p>Discover elegant styles</p>
+            </a>
+
+            <a asp-controller="Categories"
+               asp-action="Index"
+               class="category-card">
+                <span>👟</span>
+                <h3>Footwear</h3>
+                <p>Complete your look</p>
+            </a>
+
+            <a asp-controller="Categories"
+               asp-action="Index"
+               class="category-card">
+                <span>👜</span>
+                <h3>Accessories</h3>
+                <p>Style in every detail</p>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- LATEST PRODUCTS -->
+<section class="latest-products-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>OUR COLLECTION</span>
+            <h2>Latest Products</h2>
+            <p>Discover our latest fashion arrivals.</p>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="product-grid">
+
+                @foreach (var product in Model)
+                {
+                    <div class="product-card">
+
+                        @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl"
+                                 alt="@product.ProductName"
+                                 loading="lazy"
+                                 onerror="this.onerror=null;this.src='/images/product-placeholder.png';" />
+                        }
+                        else
+                        {
+                            <div class="product-placeholder">
+                                <span>🛍️</span>
+                                <p>ShopNext Collection</p>
+                            </div>
+                        }
+
+                        <div class="product-info">
+
+                            <span class="category-name">
+                                @(product.Category?.CategoryName ?? "Fashion")
+                            </span>
+
+                            <h3>@product.ProductName</h3>
+
+                            <p class="product-price">
+                                Rs. @product.Price.ToString("N0")
+                            </p>
+
+                            @if (product.StockQuantity > 0)
+                            {
+                                <span class="text-success">In Stock</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger">Out of Stock</span>
+                            }
+
+                            <div class="mt-3">
+                                <a asp-controller="Products"
+                                   asp-action="Details"
+                                   asp-route-id="@product.ProductId"
+                                   class="shop-btn">
+                                    View Details
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <div class="product-placeholder">
+                    <span>🛍️</span>
+                    <p>Our collection is coming soon!</p>
+                </div>
+            </div>
+        }
+
+        <div class="text-center mt-5">
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="outline-btn">
+                View All Products →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="home-cta">
+    <div class="container">
+
+        <h2>Upgrade Your Everyday Style</h2>
+
+        <p>
+            Explore our collection and find your next favourite look.
+        </p>
+
+        <a asp-controller="Products"
+           asp-action="Index"
+           class="shop-btn">
+            Explore Collection →
+        </a>
+
+    </div>
+</section>

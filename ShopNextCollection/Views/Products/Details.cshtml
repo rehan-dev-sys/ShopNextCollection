@@ -1,0 +1,151 @@
+﻿@model ShopNextCollection.Models.Product
+
+@{
+    ViewData["Title"] = Model.ProductName;
+
+    var reviews = ViewBag.ApprovedReviews as List<Review>
+                  ?? new List<Review>();
+
+    double averageRating = ViewBag.AverageRating ?? 0;
+    int reviewCount = ViewBag.ReviewCount ?? 0;
+}
+
+<div class="container py-5">
+
+    <div class="details-card">
+
+        <div class="details-image">
+            <img src="@(string.IsNullOrEmpty(Model.ImageUrl)
+                 ? "/images/placeholder.png" : Model.ImageUrl)"
+                 alt="@Model.ProductName" />
+        </div>
+
+        <div class="details-info">
+
+            <span class="category-name">
+                @Model.Category?.CategoryName
+            </span>
+
+            <h1>@Model.ProductName</h1>
+
+            <h3 class="product-price">
+                Rs. @Model.Price.ToString("N2")
+            </h3>
+
+            <p>@Model.Description</p>
+
+            <p>Available Stock: @Model.StockQuantity</p>
+
+            <div class="mb-3">
+                <strong>Customer Rating:</strong>
+
+                @if (reviewCount > 0)
+                {
+                    <span class="text-warning fs-5">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= Math.Round(averageRating))
+                            {
+                                <span>★</span>
+                            }
+                            else
+                            {
+                                <span>☆</span>
+                            }
+                        }
+                    </span>
+
+                    <span>
+                        @averageRating.ToString("0.0") / 5
+                        (@reviewCount reviews)
+                    </span>
+                }
+                else
+                {
+                    <span class="text-muted">No reviews yet</span>
+                }
+            </div>
+
+            @if (Model.StockQuantity > 0)
+            {
+                <form asp-controller="Cart"
+                      asp-action="Add"
+                      method="post">
+
+                    <input type="hidden"
+                           name="productId"
+                           value="@Model.ProductId" />
+
+                    <button type="submit" class="shop-btn">
+                        Add to Cart
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <p class="text-danger">Out of Stock</p>
+            }
+
+            <a asp-action="Index" class="back-link">
+                ← Back to Products
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Customer Reviews Section -->
+
+    <div class="card p-4 mt-5">
+
+        <h2 class="mb-4">Customer Reviews</h2>
+
+        @if (reviews.Any())
+        {
+            @foreach (var review in reviews)
+            {
+                <div class="border-bottom pb-3 mb-3">
+
+                    <h5>
+                        @(string.IsNullOrWhiteSpace(review.User?.FullName)
+                            ? "Customer"
+                            : review.User.FullName)
+                    </h5>
+
+                    <div class="text-warning fs-5">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= review.Rating)
+                            {
+                                <span>★</span>
+                            }
+                            else
+                            {
+                                <span>☆</span>
+                            }
+                        }
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(review.Comment))
+                    {
+                        <p class="mt-2 mb-1">@review.Comment</p>
+                    }
+
+                    <small class="text-muted">
+                        @review.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+                    </small>
+
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted">
+                No approved reviews yet. Be the first to review this product!
+            </p>
+        }
+
+    </div>
+
+</div>

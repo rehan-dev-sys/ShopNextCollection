@@ -1,0 +1,78 @@
+﻿@model Product
+
+<div class="container py-5">
+    <h2>Edit Product</h2>
+
+    <form asp-action="Edit" asp-route-id="@Model.ProductId"
+          method="post" enctype="multipart/form-data" class="card p-4">
+
+        <input type="hidden" asp-for="ProductId" />
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="ProductName"></label>
+            <input asp-for="ProductName" class="form-control" />
+            <span asp-validation-for="ProductName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price"></label>
+            <input asp-for="Price" type="number" step="0.01"
+                   class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StockQuantity"></label>
+            <input asp-for="StockQuantity" type="number"
+                   class="form-control" />
+            <span asp-validation-for="StockQuantity" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CategoryId">Category</label>
+            <select asp-for="CategoryId" asp-items="ViewBag.Categories"
+                    class="form-select">
+                <option value="">Select Category</option>
+            </select>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div class="mb-3">
+                <label class="form-label">Current Product Image</label>
+                <div>
+                    <img src="@Model.ImageUrl" alt="Product Image"
+                         style="width:150px;height:150px;object-fit:cover;"
+                         class="rounded border" />
+                </div>
+            </div>
+        }
+
+        <div class="mb-3">
+            <label for="imageFile" class="form-label">Change Product Image</label>
+            <input type="file" name="imageFile" id="imageFile"
+                   class="form-control"
+                   accept=".jpg,.jpeg,.png,.webp" />
+            <small class="text-muted">
+                Leave empty to keep the current image. Maximum size: 5 MB.
+            </small>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">
+                Active Product
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-success">Update Product</button>
+        <a asp-action="Index" class="btn btn-secondary mt-2">Back</a>
+    </form>
+</div>

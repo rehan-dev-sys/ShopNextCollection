@@ -1,0 +1,39 @@
+﻿@model ShopNextCollection.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Welcome Back!</h2>
+        <p>Login to your ShopNext account.</p>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <label asp-for="Email">Email Address</label>
+            <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+
+            <label asp-for="Password">Password</label>
+            <input asp-for="Password" class="form-control" placeholder="Enter password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+
+            <div class="remember-row">
+                <input asp-for="RememberMe" />
+                <label asp-for="RememberMe">Remember Me</label>
+            </div>
+
+            <button type="submit" class="shop-btn">Login</button>
+        </form>
+
+        <p class="auth-link">
+            Don't have an account? <a asp-action="Register">Register</a>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

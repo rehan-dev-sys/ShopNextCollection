@@ -1,0 +1,202 @@
+﻿@model ShopNextCollection.Models.Order
+
+@{
+    ViewData["Title"] = "Manage Order";
+}
+
+<div class="container py-5">
+
+    <div class="section-heading">
+        <h1>Manage Order</h1>
+        <p>Review order information and update its status.</p>
+    </div>
+
+    @if (TempData["OrderMessage"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["OrderMessage"]
+        </div>
+    }
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h3 class="mb-3">Order Information</h3>
+
+        <p><strong>Order Number:</strong> @Model.OrderNumber</p>
+        <p><strong>Customer:</strong> @Model.User?.FullName</p>
+        <p><strong>Email:</strong> @Model.User?.Email</p>
+
+        <p>
+            <strong>Order Date:</strong>
+            @Model.OrderDate.ToLocalTime().ToString("dd MMM yyyy")
+        </p>
+
+        <p>
+            <strong>Total:</strong>
+            Rs. @Model.TotalAmount.ToString("N2")
+        </p>
+
+        <p>
+            <strong>Current Order Status:</strong>
+            @Model.OrderStatus
+        </p>
+
+    </div>
+
+    <!-- Payment Information -->
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h3 class="mb-3">Payment Information</h3>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <strong>Payment Method:</strong>
+                <p>@Model.PaymentMethod</p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Payment Status:</strong>
+                <p>
+                    @if (Model.PaymentStatus == "Paid")
+                    {
+                        <span class="badge bg-success">Paid</span>
+                    }
+                    else if (Model.PaymentStatus == "Cancelled")
+                    {
+                        <span class="badge bg-danger">Cancelled</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">
+                            @Model.PaymentStatus
+                        </span>
+                    }
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Order Amount:</strong>
+                <p>Rs. @Model.TotalAmount.ToString("N2")</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Delivery Address -->
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h3 class="mb-3">Delivery Address</h3>
+
+        @if (Model.Address != null)
+        {
+            <p>@Model.Address.FullName</p>
+            <p>@Model.Address.PhoneNumber</p>
+            <p>@Model.Address.StreetAddress</p>
+            <p>@Model.Address.City, @Model.Address.PostalCode</p>
+        }
+
+    </div>
+
+    <!-- Ordered Products -->
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h3 class="mb-3">Ordered Products</h3>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Product</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td>@item.Product?.ProductName</td>
+                            <td>Rs. @item.UnitPrice.ToString("N2")</td>
+                            <td>@item.Quantity</td>
+                            <td>
+                                Rs. @((item.UnitPrice * item.Quantity).ToString("N2"))
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Update Order Status -->
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h3 class="mb-3">Update Order Status</h3>
+
+        @if (Model.OrderStatus == "Cancelled")
+        {
+            <div class="alert alert-warning">
+                This order has been cancelled. It cannot be reopened.
+                Product stock has already been restored.
+            </div>
+        }
+        else
+        {
+            <form asp-action="UpdateStatus" method="post">
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.OrderId" />
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Select New Status
+                    </label>
+
+                    <select name="status" class="form-select" required>
+
+                        @foreach (var status in new[] {
+                            "Pending", "Processing", "Shipped",
+                            "Delivered", "Cancelled"
+                        })
+                        {
+                            <option value="@status"
+                                    selected="@(Model.OrderStatus == status)">
+                                @status
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="shop-btn">
+                    Update Status
+                </button>
+
+            </form>
+        }
+
+    </div>
+
+    <a asp-action="Index" class="shop-btn">
+        Back to All Orders
+    </a>
+
+</div>

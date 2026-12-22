@@ -1,0 +1,83 @@
+﻿@model IEnumerable<ShopNextCollection.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container py-5">
+
+    <div class="section-heading">
+        <h1>My Orders</h1>
+        <p>Track and manage your purchases.</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-cart">
+            <h3>You have not placed any orders yet.</h3>
+
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="shop-btn">
+                Start Shopping
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Order Number</th>
+                        <th>Date</th>
+                        <th>Total Amount</th>
+                        <th>Payment</th>
+                        <th>Order Status</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>@order.OrderNumber</td>
+
+                            <td>
+                                @order.OrderDate.ToLocalTime().ToString("dd MMM yyyy")
+                            </td>
+
+                            <td>
+                                Rs. @order.TotalAmount.ToString("N2")
+                            </td>
+
+                            <td>
+                                @order.PaymentStatus
+                            </td>
+
+                            <td>
+                                @order.OrderStatus
+                            </td>
+
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@order.OrderId"
+                                   class="shop-btn">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,179 @@
+﻿@model IEnumerable<ShopNextCollection.Models.Review>
+
+@{
+    ViewData["Title"] = "Manage Reviews";
+}
+
+<div class="container py-5">
+
+    <div class="section-heading">
+        <h1>Manage Product Reviews</h1>
+        <p>Review customer feedback and manage approval requests.</p>
+    </div>
+
+    @if (TempData["ReviewMessage"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show">
+            @TempData["ReviewMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    @{
+        var pendingCount = Model.Count(r => !r.IsApproved);
+        var approvedCount = Model.Count(r => r.IsApproved);
+    }
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Pending Reviews</h6>
+                <h3 class="text-warning">@pendingCount</h3>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Approved Reviews</h6>
+                <h3 class="text-success">@approvedCount</h3>
+            </div>
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <h4>No Reviews Available</h4>
+            <p class="text-muted">
+                Customer reviews will appear here.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Rating</th>
+                                <th>Comment</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var review in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @(review.User?.FullName ?? "Unknown")
+                                    </td>
+
+                                    <td>
+                                        @(review.Product?.ProductName ?? "Unknown")
+                                    </td>
+
+                                    <td>
+                                        <span class="text-warning">
+                                            @review.Rating / 5 ★
+                                        </span>
+                                    </td>
+
+                                    <td style="min-width:180px; max-width:250px;">
+                                        @(string.IsNullOrWhiteSpace(review.Comment)
+                                            ? "No comment"
+                                            : review.Comment)
+                                    </td>
+
+                                    <td>
+                                        @review.CreatedAt.ToLocalTime()
+                                        .ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @if (review.IsApproved)
+                                        {
+                                            <span class="badge bg-success">
+                                                Approved
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-2">
+
+                                            @if (!review.IsApproved)
+                                            {
+                                                <form asp-action="Approve"
+                                                      method="post">
+
+                                                    @Html.AntiForgeryToken()
+
+                                                    <input type="hidden"
+                                                           name="id"
+                                                           value="@review.ReviewId" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-success btn-sm">
+                                                        Approve
+                                                    </button>
+
+                                                </form>
+                                            }
+
+                                            <form asp-action="Reject"
+                                                  method="post"
+                                                  onsubmit="return confirm('Are you sure you want to delete this review?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@review.ReviewId" />
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm">
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    }
+
+</div>

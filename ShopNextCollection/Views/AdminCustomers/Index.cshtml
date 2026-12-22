@@ -1,0 +1,115 @@
+﻿@model List<ShopNextCollection.ViewModels.AdminCustomerViewModel>
+
+@{
+    ViewData["Title"] = "Manage Customers";
+}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h2>Customer Management</h2>
+        <p class="text-muted">
+            View registered customers and their order information.
+        </p>
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Registered Customers</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+                <strong>Total Customers:</strong> @Model.Count
+            </div>
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Phone Number</th>
+                                <th>Total Orders</th>
+                                <th>Account Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @{
+                                int count = 1;
+                            }
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@count</td>
+
+                                    <td>
+                                        @item.Customer.FullName
+                                    </td>
+
+                                    <td>
+                                        @item.Customer.Email
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(item.Customer.PhoneNumber)
+                                            ? "Not Provided"
+                                            : item.Customer.PhoneNumber)
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-info text-dark">
+                                            @item.TotalOrders
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @if (item.Customer.LockoutEnd == null ||
+                                             item.Customer.LockoutEnd <= DateTimeOffset.UtcNow)
+                                        {
+                                            <span class="badge bg-success">Active</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Locked</span>
+                                        }
+                                    </td>
+                                </tr>
+
+                                count++;
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    No registered customers found.
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-controller="AdminDashboard"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>

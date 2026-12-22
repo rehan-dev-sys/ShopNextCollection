@@ -1,0 +1,139 @@
+﻿@model ShopNextCollection.Models.Cart
+
+@{
+    ViewData["Title"] = "Checkout";
+
+    var addresses = ViewBag.Addresses
+        as IEnumerable<ShopNextCollection.Models.Address>;
+
+    var total = Model.CartItems.Sum(i =>
+        i.Quantity * (i.Product?.Price ?? 0));
+}
+
+<div class="container py-5">
+
+    <div class="section-heading">
+        <h1>Checkout</h1>
+        <p>Confirm your delivery details and place your order.</p>
+    </div>
+
+    @if (TempData["CheckoutMessage"] != null)
+    {
+        <div class="alert alert-warning">
+            @TempData["CheckoutMessage"]
+        </div>
+    }
+
+    @if (addresses == null || !addresses.Any())
+    {
+        <div class="alert alert-info">
+            You have not added a delivery address yet.
+
+            <a asp-controller="Address"
+               asp-action="Create">
+                Add Delivery Address
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            <div class="col-md-7">
+
+                <h3>Delivery Address</h3>
+
+                <form asp-action="PlaceOrder" method="post">
+
+                    <div class="mb-4">
+
+                        @foreach (var address in addresses)
+                        {
+                            <div class="card p-3 mb-3">
+
+                                <label>
+                                    <input type="radio"
+                                           name="addressId"
+                                           value="@address.AddressId"
+                                           checked="@address.IsDefault"
+                                           required />
+
+                                    <strong>@address.FullName</strong>
+
+                                    <br />
+
+                                    @address.PhoneNumber
+
+                                    <br />
+
+                                    @address.StreetAddress,
+                                    @address.City,
+                                    @address.PostalCode
+                                </label>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <h3>Payment Method</h3>
+
+                    <div class="card p-3 mb-3">
+                        <label>
+                            <input type="radio"
+                                   checked
+                                   disabled />
+
+                            Cash on Delivery (COD)
+                        </label>
+
+                        <p class="mb-0">
+                            Pay when your order is delivered.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="shop-btn">
+                        Place Order
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="col-md-5">
+
+                <h3>Order Summary</h3>
+
+                <div class="card p-3">
+
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span>
+                                @item.Product?.ProductName
+                                × @item.Quantity
+                            </span>
+
+                            <span>
+                                Rs. @((item.Product?.Price ?? 0)
+                                                                    * item.Quantity).ToString("N2")
+                            </span>
+
+                        </div>
+                    }
+
+                    <hr />
+
+                    <h4 class="text-end">
+                        Total: Rs. @total.ToString("N2")
+                    </h4>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

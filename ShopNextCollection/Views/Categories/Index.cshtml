@@ -1,0 +1,33 @@
+﻿@model IEnumerable<ShopNextCollection.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="container py-5">
+    <div class="section-heading">
+        <h1>Shop by Category</h1>
+        <p>Find products according to your style.</p>
+    </div>
+
+    <div class="category-grid">
+        @foreach (var category in Model)
+        {
+            <div class="category-card">
+                <h3>@category.CategoryName</h3>
+                <p>@category.Description</p>
+
+                <a asp-controller="Products"
+                   asp-action="Index"
+                   class="shop-btn">
+                    Explore Products
+                </a>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="text-center">No categories available yet.</p>
+    }
+</div>

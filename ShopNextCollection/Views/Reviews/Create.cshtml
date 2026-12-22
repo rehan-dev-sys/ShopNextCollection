@@ -1,0 +1,97 @@
+﻿@model ShopNextCollection.Models.Review
+
+@{
+    ViewData["Title"] = "Write a Review";
+}
+
+<div class="container py-5">
+
+    <div class="section-heading">
+        <h1>Write a Product Review</h1>
+        <p>Share your experience with other customers.</p>
+    </div>
+
+    <div class="card p-4 mx-auto shadow-sm border-0"
+         style="max-width: 650px; border-radius: 14px;">
+
+        <h4 class="mb-4">@ViewBag.ProductName</h4>
+
+        <form asp-action="Create" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="ProductId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Rating" class="form-label fw-semibold">
+                    Rating
+                </label>
+
+                <select asp-for="Rating" class="form-select">
+                    <option value="5">★★★★★ - Excellent</option>
+                    <option value="4">★★★★☆ - Very Good</option>
+                    <option value="3">★★★☆☆ - Good</option>
+                    <option value="2">★★☆☆☆ - Fair</option>
+                    <option value="1">★☆☆☆☆ - Poor</option>
+                </select>
+
+                <span asp-validation-for="Rating"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Comment" class="form-label fw-semibold">
+                    Your Review
+                </label>
+
+                <textarea asp-for="Comment"
+                          class="form-control"
+                          rows="5"
+                          maxlength="1000"
+                          placeholder="Write your experience here...">
+                </textarea>
+
+                <span asp-validation-for="Comment"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit" class="shop-btn">
+                    Submit Review
+                </button>
+
+                <a asp-controller="Products"
+                   asp-action="Details"
+                   asp-route-id="@Model.ProductId"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Your review will appear after admin approval.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

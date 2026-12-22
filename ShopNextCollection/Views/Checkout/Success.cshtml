@@ -1,0 +1,47 @@
+﻿@model ShopNextCollection.Models.Order
+
+@{
+    ViewData["Title"] = "Order Successful";
+}
+
+<div class="container py-5 text-center">
+
+    <div class="card p-5">
+
+        <h1 class="text-success">
+            Order Placed Successfully!
+        </h1>
+
+        <p class="mt-3">
+            Thank you for shopping with ShopNext Collection.
+        </p>
+
+        <h4 class="mt-3">
+            Order Number: @Model.OrderNumber
+        </h4>
+
+        <h4>
+            Total Amount: Rs. @Model.TotalAmount.ToString("N2")
+        </h4>
+
+        <p>
+            Payment Method: @Model.PaymentMethod
+        </p>
+
+        <p>
+            Payment Status: @Model.PaymentStatus
+        </p>
+
+        <p>
+            Order Status: @Model.OrderStatus
+        </p>
+
+        <a asp-controller="Products"
+           asp-action="Index"
+           class="shop-btn mt-3">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</div>

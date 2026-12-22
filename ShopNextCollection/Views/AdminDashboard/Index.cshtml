@@ -1,0 +1,164 @@
+﻿@model ShopNextCollection.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">Admin Dashboard</h1>
+        <p class="text-muted">
+            Welcome to ShopNext Collection Administration.
+        </p>
+    </div>
+
+    <!-- Dashboard Statistics -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+            <div class="admin-card h-100">
+                <h6 class="text-muted">Total Products</h6>
+                <h2 class="fw-bold">@Model.TotalProducts</h2>
+                <a asp-controller="AdminProducts" asp-action="Index">
+                    Manage Products →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-card h-100">
+                <h6 class="text-muted">Total Categories</h6>
+                <h2 class="fw-bold">@Model.TotalCategories</h2>
+                <a asp-controller="AdminCategories" asp-action="Index">
+                    Manage Categories →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-card h-100">
+                <h6 class="text-muted">Total Customers</h6>
+                <h2 class="fw-bold">@Model.TotalCustomers</h2>
+                <a asp-controller="AdminCustomers" asp-action="Index">
+                    Manage Customers →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-card h-100">
+                <h6 class="text-muted">Total Orders</h6>
+                <h2 class="fw-bold">@Model.TotalOrders</h2>
+                <a asp-controller="AdminOrders" asp-action="Index">
+                    Manage Orders →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-card h-100">
+                <h6 class="text-muted">Pending Orders</h6>
+                <h2 class="fw-bold">@Model.PendingOrders</h2>
+                <a asp-controller="AdminOrders" asp-action="Index">
+                    View Orders →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-card h-100">
+                <h6 class="text-muted">Total Sales</h6>
+                <h2 class="fw-bold">Rs. @Model.TotalSales.ToString("N0")</h2>
+                <span class="text-muted">Excluding cancelled orders</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="admin-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0">Recent Orders</h4>
+
+            <a asp-controller="AdminOrders"
+               asp-action="Index"
+               class="btn btn-outline-primary btn-sm">
+                View All Orders
+            </a>
+        </div>
+
+        @if (Model.RecentOrders != null && Model.RecentOrders.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Order Date</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var order in Model.RecentOrders)
+                        {
+                            <tr>
+                                <td>#@order.OrderId</td>
+
+                                <td>
+                                    @(order.User?.FullName ?? order.User?.Email ?? "Customer")
+                                </td>
+
+                                <td>
+                                    @order.OrderDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+                                    Rs. @order.TotalAmount.ToString("N0")
+                                </td>
+
+                                <td>
+                                    @if (order.OrderStatus == "Pending")
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+                                    }
+                                    else if (order.OrderStatus == "Cancelled")
+                                    {
+                                        <span class="badge bg-danger">
+                                            Cancelled
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">
+                                            @order.OrderStatus
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-4">
+                <h5>No Orders Available</h5>
+                <p class="text-muted mb-0">
+                    Recent customer orders will appear here.
+                </p>
+            </div>
+        }
+
+    </div>
+
+</div>

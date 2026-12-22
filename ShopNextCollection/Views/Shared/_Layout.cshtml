@@ -1,0 +1,308 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - ShopNext Collection</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-xl navbar-dark shop-navbar">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    ShopNext<span>Collection.</span>
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav shop-nav-links">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Products"
+                               asp-action="Index">Products</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Categories"
+                               asp-action="Index">Categories</a>
+                        </li>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Cart"
+                                   asp-action="Index">Cart</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Orders"
+                                   asp-action="Index">My Orders</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Profile"
+                                   asp-action="Index">My Profile</a>
+                            </li>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle"
+                                       href="#"
+                                       role="button"
+                                       data-bs-toggle="dropdown"
+                                       aria-expanded="false">
+                                        Admin Panel
+                                    </a>
+
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="AdminDashboard"
+                                               asp-action="Index">Dashboard</a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="AdminProducts"
+                                               asp-action="Index">Manage Products</a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="AdminCategories"
+                                               asp-action="Index">Manage Categories</a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="AdminOrders"
+                                               asp-action="Index">Manage Orders</a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="AdminReviews"
+                                               asp-action="Index">Manage Reviews</a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="AdminReports"
+                                               asp-action="Index">Sales Reports</a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="AdminInventory"
+                                               asp-action="Index">Inventory</a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="AdminCustomers"
+                                               asp-action="Index">Customers</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <div class="nav-actions">
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span class="welcome-text">
+                                Hi, @User.Identity.Name
+                            </span>
+
+                            <form asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post">
+
+                                <button type="submit"
+                                        class="btn btn-outline-light">
+                                    Logout
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account"
+                               asp-action="Login"
+                               class="btn btn-outline-light">
+                                Login
+                            </a>
+
+                            <a asp-controller="Account"
+                               asp-action="Register"
+                               class="btn btn-gold">
+                                Join Now
+                            </a>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- PROFESSIONAL FOOTER -->
+    <footer class="shop-footer">
+        <div class="container footer-grid">
+
+            <!-- ABOUT SHOPNEXT -->
+            <div class="footer-column footer-brand">
+                <h3>ShopNext<span>Collection.</span></h3>
+
+                <p>
+                    Your style, your choice, your collection.
+                    Discover modern fashion, quality products and
+                    the latest trends with ShopNext Collection.
+                </p>
+
+                <p class="footer-tagline">
+                    Style that speaks for you.
+                </p>
+            </div>
+
+            <!-- CUSTOMER SUPPORT -->
+            <div class="footer-column">
+                <h4>Customer Support</h4>
+
+                <p>Need help with your shopping experience?</p>
+                <p>We're here to assist you.</p>
+
+                <a href="mailto:support@shopnextcollection.com">
+                    Email Support
+                </a>
+
+                <a asp-controller="Information"
+                   asp-action="Index"
+                   asp-route-page="faq">
+                    Frequently Asked Questions
+                </a>
+            </div>
+
+            <!-- SHOPPING INFORMATION -->
+            <div class="footer-column">
+                <h4>Shopping Information</h4>
+
+                <a asp-controller="Information"
+                   asp-action="Index"
+                   asp-route-page="shipping">
+                    Shipping Information
+                </a>
+
+                <a asp-controller="Information"
+                   asp-action="Index"
+                   asp-route-page="returns">
+                    Returns & Refunds
+                </a>
+
+                <a asp-controller="Information"
+                   asp-action="Index"
+                   asp-route-page="payment">
+                    Payment Information
+                </a>
+
+                <a asp-controller="Information"
+                   asp-action="Index"
+                   asp-route-page="orders">
+                    Order Assistance
+                </a>
+            </div>
+
+            <!-- OUR POLICIES -->
+            <div class="footer-column">
+                <h4>Our Policies</h4>
+
+                <a asp-controller="Information"
+                   asp-action="Index"
+                   asp-route-page="about">
+                    About Us
+                </a>
+
+                <a asp-controller="Information"
+                   asp-action="Index"
+                   asp-route-page="privacy">
+                    Privacy Policy
+                </a>
+
+                <a asp-controller="Information"
+                   asp-action="Index"
+                   asp-route-page="terms">
+                    Terms & Conditions
+                </a>
+
+                <a asp-controller="Information"
+                   asp-action="Index"
+                   asp-route-page="security">
+                    Secure Shopping
+                </a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>
+                © @DateTime.Now.Year ShopNext Collection.
+                All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- LOCAL BOOTSTRAP JAVASCRIPT -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"
+            asp-append-version="true"></script>
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
